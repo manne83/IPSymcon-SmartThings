@@ -66,7 +66,7 @@ class SmartThings extends IPSModuleStrict
         if (IPS_GetKernelRunlevel() !== KR_READY) {
             return;
         }
-        $this->registerHook();
+        $this->ensureWebhook();
 
         $fingerprint = hash('sha256', trim($this->ReadPropertyString('ClientID')) . '|' . trim($this->ReadPropertyString('PAT')));
         if ($this->ReadAttributeString('AccountFingerprint') !== $fingerprint) {
@@ -416,7 +416,7 @@ class SmartThings extends IPSModuleStrict
         return max(30, min(3600, $this->ReadPropertyInteger('UpdateInterval')));
     }
 
-    private function registerHook(): void
+    private function ensureWebhook(): void
     {
         $ids = IPS_GetInstanceListByModuleID(self::WEBHOOK_CONTROL);
         if (count($ids) === 0) {
