@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../libs/SmartThingsClient.php';
 
-class SmartThings extends IPSModuleStrict
+class SmartThingsAccount extends IPSModuleStrict
 {
     private const STATUS_MISSING_CREDENTIALS = 200;
     private const STATUS_LOGIN_FAILED = 201;
