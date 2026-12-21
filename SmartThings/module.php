@@ -52,7 +52,7 @@ class SmartThings extends IPSModuleStrict
         $this->RegisterAttributeString('VariableMap', '{}');
         $this->RegisterAttributeInteger('FailureCount', 0);
 
-        $this->RegisterTimer('UpdateTimer', 0, "STH_Update(\$_IPS['TARGET']);");
+        $this->RegisterTimer('UpdateTimer', 0, "SMWST_Update(\$_IPS['TARGET']);");
         $this->RegisterMessage(0, IPS_KERNELMESSAGE);
 
         $this->RegisterVariableBoolean('Online', $this->Translate('Online'), '~Switch', 10);

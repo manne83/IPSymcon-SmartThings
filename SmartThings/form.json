@@ -42,22 +42,22 @@
         {
             "type": "Button",
             "caption": "Show redirect URL",
-            "onClick": "echo STH_GetRedirectURI($id);"
+            "onClick": "echo SMWST_GetRedirectURI($id);"
         },
         {
             "type": "Button",
             "caption": "Show Samsung login link",
-            "onClick": "echo STH_GetAuthURL($id);"
+            "onClick": "echo SMWST_GetAuthURL($id);"
         },
         {
             "type": "Button",
             "caption": "Test connection and find devices",
-            "onClick": "echo STH_TestConnection($id);"
+            "onClick": "echo SMWST_TestConnection($id);"
         },
         {
             "type": "Button",
             "caption": "Update now",
-            "onClick": "STH_Update($id);"
+            "onClick": "SMWST_Update($id);"
         }
     ],
     "status": [
