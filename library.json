@@ -1,0 +1,12 @@
+{
+    "id": "{A5FE4320-7F3C-407A-A167-F083BB759C86}",
+    "name": "SmartThings",
+    "author": "Smartwerk",
+    "url": "https://github.com/manne83/IPSymcon-SmartThings",
+    "compatibility": {
+        "version": "9.0"
+    },
+    "version": "0.1",
+    "build": 1,
+    "date": 0
+}

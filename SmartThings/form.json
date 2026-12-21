@@ -1,0 +1,85 @@
+{
+    "elements": [
+        {
+            "type": "CheckBox",
+            "name": "Active",
+            "caption": "Active"
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "ClientID",
+            "caption": "SmartThings client ID"
+        },
+        {
+            "type": "PasswordTextBox",
+            "name": "ClientSecret",
+            "caption": "SmartThings client secret"
+        },
+        {
+            "type": "PasswordTextBox",
+            "name": "PAT",
+            "caption": "Personal access token (test only, valid 24 hours)"
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "UpdateInterval",
+            "caption": "Update interval",
+            "suffix": " seconds",
+            "minimum": 30,
+            "maximum": 3600
+        },
+        {
+            "type": "CheckBox",
+            "name": "ReadOnly",
+            "caption": "Read only (block switching)"
+        },
+        {
+            "type": "Label",
+            "caption": "The SmartThings cloud interface may change. Do not publish debug logs containing tokens or device IDs."
+        }
+    ],
+    "actions": [
+        {
+            "type": "Button",
+            "caption": "Show redirect URL",
+            "onClick": "echo STH_GetRedirectURI($id);"
+        },
+        {
+            "type": "Button",
+            "caption": "Show Samsung login link",
+            "onClick": "echo STH_GetAuthURL($id);"
+        },
+        {
+            "type": "Button",
+            "caption": "Test connection and find devices",
+            "onClick": "echo STH_TestConnection($id);"
+        },
+        {
+            "type": "Button",
+            "caption": "Update now",
+            "onClick": "STH_Update($id);"
+        }
+    ],
+    "status": [
+        {
+            "code": 200,
+            "icon": "error",
+            "caption": "Credentials are missing"
+        },
+        {
+            "code": 201,
+            "icon": "error",
+            "caption": "SmartThings login failed or expired"
+        },
+        {
+            "code": 202,
+            "icon": "error",
+            "caption": "Not signed in with Samsung yet"
+        },
+        {
+            "code": 203,
+            "icon": "error",
+            "caption": "Communication error"
+        }
+    ]
+}

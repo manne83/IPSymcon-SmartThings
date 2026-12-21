@@ -1,0 +1,35 @@
+{
+    "translations": {
+        "de": {
+            "SmartThings": "SmartThings",
+            "Active": "Aktiv",
+            "SmartThings client ID": "SmartThings Client-ID",
+            "SmartThings client secret": "SmartThings Client-Secret",
+            "Personal access token (test only, valid 24 hours)": "Persönlicher Zugriffstoken (nur zum Testen, 24 Stunden gültig)",
+            "Update interval": "Aktualisierungsintervall",
+            " seconds": " Sekunden",
+            "Read only (block switching)": "Nur lesen (Schalten sperren)",
+            "The SmartThings cloud interface may change. Do not publish debug logs containing tokens or device IDs.": "Die SmartThings-Cloud-Schnittstelle kann sich ändern. Keine Debug-Ausgaben mit Tokens oder Geräte-IDs veröffentlichen.",
+            "Show redirect URL": "Redirect-URL anzeigen",
+            "Show Samsung login link": "Samsung-Anmeldelink anzeigen",
+            "Test connection and find devices": "Verbindung testen und Geräte suchen",
+            "Update now": "Jetzt aktualisieren",
+            "Credentials are missing": "Zugangsdaten fehlen",
+            "SmartThings login failed or expired": "SmartThings-Anmeldung fehlgeschlagen oder abgelaufen",
+            "Not signed in with Samsung yet": "Noch nicht bei Samsung angemeldet",
+            "Communication error": "Kommunikationsfehler",
+            "Online": "Online",
+            "Last update": "Letzte Aktualisierung",
+            "Device": "Gerät",
+            "Symcon Connect is not set up.": "Symcon Connect ist nicht eingerichtet.",
+            "Symcon Connect returned no address.": "Symcon Connect liefert keine Adresse.",
+            "Enter the client ID first and apply the changes.": "Zuerst die Client-ID eintragen und übernehmen.",
+            "No code received.": "Kein Code erhalten.",
+            "Login successful. You can close this window.": "Anmeldung erfolgreich. Du kannst dieses Fenster schließen.",
+            "Login failed. See the messages in IP-Symcon.": "Anmeldung fehlgeschlagen. Siehe Meldungen in IP-Symcon.",
+            "Connection successful. Found devices:": "Verbindung erfolgreich. Gefundene Geräte:",
+            "Connection successful, but no devices were found.": "Verbindung erfolgreich, aber keine Geräte gefunden.",
+            "Connection test failed: ": "Verbindungstest fehlgeschlagen: "
+        }
+    }
+}
