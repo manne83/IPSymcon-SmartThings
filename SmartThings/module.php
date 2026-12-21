@@ -162,7 +162,7 @@ class SmartThings extends IPSModuleStrict
                     continue;
                 }
                 $status = $client->getStatus($deviceID);
-                $parent = $this->deviceInstance($device);
+                $parent = (string) ($device['label'] ?? $device['name'] ?? $this->Translate('Device'));
                 foreach (($status['components']['main'] ?? []) as $capability => $attributes) {
                     if (!is_array($attributes)) {
                         continue;
@@ -310,7 +310,7 @@ class SmartThings extends IPSModuleStrict
      * @param array<string, array{d:string, k:string}> $map
      * @param array<string, mixed> $data
      */
-    private function writeValue(array &$map, int $parent, string $deviceID, string $capability, string $attribute, array $data): void
+    private function writeValue(array &$map, string $deviceName, string $deviceID, string $capability, string $attribute, array $data): void
     {
         $value = $data['value'];
         if ($value === null || is_array($value)) {
@@ -336,18 +336,18 @@ class SmartThings extends IPSModuleStrict
             $value = (string) $value;
         }
 
-        $variableID = @IPS_GetObjectIDByIdent($ident, $parent);
+        $variableID = @IPS_GetObjectIDByIdent($ident, $this->InstanceID);
         if ($variableID === false) {
             $variableID = IPS_CreateVariable($type);
-            IPS_SetParent($variableID, $parent);
+            IPS_SetParent($variableID, $this->InstanceID);
             IPS_SetIdent($variableID, $ident);
-            IPS_SetName($variableID, $this->prettyName($capability, $attribute));
+            IPS_SetName($variableID, $deviceName . ' - ' . $this->prettyName($capability, $attribute));
             $profile = $this->profileFor($key, (string) ($data['unit'] ?? ''));
             if ($profile !== '' && IPS_VariableProfileExists($profile)) {
                 IPS_SetVariableCustomProfile($variableID, $profile);
             }
             if (isset(self::WRITABLE[$key]) && !$this->ReadPropertyBoolean('ReadOnly')) {
-                IPS_SetVariableCustomAction($variableID, $this->InstanceID);
+                $this->EnableAction($ident);
             }
         } elseif (IPS_GetVariable($variableID)['VariableType'] !== $type) {
             return;
